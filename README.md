@@ -69,6 +69,7 @@ predict 2D chemical structures (SMILES) from LC-MS/MS spectra, scored by MRR@25.
 | 2026-11-26 | G21 + learned natural-product likeness re-rank (public cell by kozykappa, trained in notebook) (G22) | 0.454 |
 | 2026-11-27 | G21 + congener-seeded candidate generation (spectral neighbours in the test batch as extra parents) (G23) | 0.452 |
 | 2026-11-28 | G21 with the second engine as published, its two unreproducible training tables replaced by a public rebuild with public generator code (kyuoma45) (G24e) | 0.455 |
+| 2026-11-28 | G24e + public molecular-network neighbour re-rank (analyticaobscura / taeyangg4 cell, code only) (G25n) | 0.460 |
 
 Public LB uses ~31% of the hidden test set; final ranking uses the remaining 69%.
 
