@@ -74,6 +74,7 @@ predict 2D chemical structures (SMILES) from LC-MS/MS spectra, scored by MRR@25.
 | 2026-11-29 | G26a + extra main-engine candidates on ranks 3-25 + learned fragment re-ranker on ranks 3-25 (public cells by taeyangg4, weights with public training code) (G26b) | 0.470 |
 | 2026-11-30 | G26b + own de novo structure generator (predicted fingerprint + formula -> SMILES, trained on train + COCONUT) feeding the PubChem channel (G27, beta 0) | 0.474 |
 | 2026-11-30 | Same as G27 with a popularity bonus for generated structures (G27, beta 5) | 0.462 |
+| 2026-12-02 | G27 (beta 0) + own learned ranker for the PubChem channel (LightGBM trees trained on held-out train structures) (G28) | 0.457 |
 
 Public LB uses ~31% of the hidden test set; final ranking uses the remaining 69%.
 
