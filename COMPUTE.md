@@ -54,5 +54,6 @@ structure can be right.
 ## Next GPU work
 
 Planned once leaderboard feedback on the builds above is in: retraining the end-to-end model in the directions the
-leaderboard confirms, longer schedules (still improving at 400k steps), and seed checks. Every run is planned in
+leaderboard confirms (generator quality alone stopped improving after ~320k steps, and the pipeline merge is what
+decides), plus seed checks. Every run is planned in
 advance, the droplet exists only while runs are active, and results land in this repo.
