@@ -1,0 +1,58 @@
+# Compute log — AMD Developer Cloud (MI300X)
+
+GPU compute used for this entry, what it produced, and how it was used. Results only, as for the rest of this repo:
+code, model weights and method write-ups stay private until the competition ends (2026-12-14) under Kaggle
+competition rule 6.b (code may only be shared publicly on Kaggle during the competition).
+
+## Hardware and usage
+
+| Item | Value |
+| :--- | :--- |
+| Instance | AMD Developer Cloud droplet, 1× AMD Instinct MI300X (192 GB HBM3), 20 vCPU, 235 GB RAM |
+| Software | PyTorch on ROCm (Docker) |
+| Period | 2026-12-03 05:38 UTC → ongoing (wind-down 2026-12-04) |
+| GPU hours | ≈ 28 h by 2026-12-04 09:45 UTC |
+| Credit | ≈ $56 of the $100 grant at $1.99/h |
+| Load | Close to 100 % for almost the whole period, usually two training jobs at once (192 GB lets them run side by side without gradient accumulation) |
+| Lost time | ≈ 1 h on 2026-12-03: two GPU hangs while several processes shared the device (100 % reported activity at ~270 W, no driver errors). Jobs restarted from checkpoints; capped at two concurrent jobs afterwards, no further hangs. |
+
+Billing note: the credit is charged per hour from droplet creation until it is destroyed, busy or idle. To keep the
+remaining credit, all checkpoints and results are archived (private Kaggle datasets, sha256 manifests) and the
+droplet is destroyed between planned runs.
+
+## What it trained
+
+| Work | Purpose | Result (held-out, never seen in training) |
+| :--- | :--- | :--- |
+| Reproduction of a published spectrum → fingerprint model from its public training code, 3 seeds | Competition eligibility: shows a shared model weight can be regenerated from public code and data | Selection score 0.6008 / 0.5946 / 0.5956 vs the authors' 0.5962 (all metrics within ~0.01) |
+| 4.5× larger variant of the same fingerprint model | Capacity check for the database-search channel | Same quality as the base model (0.5965); as a third bank member +0.007 MRR@25 on a 200-query replica panel |
+| Larger de novo structure generators (fingerprint + formula → structure) | Structures that are in no candidate database | Generator A → B: hit@128 0.093 → 0.128, MRR@25 0.058 → 0.075 |
+| End-to-end spectrum → structure model (spectrum encoder fine-tuned jointly with the generator), schedules up to 400k steps | Same, conditioned on the spectrum directly | MRR@25 **0.177**, top-1 0.120, hit@128 0.30 — ≈ 3× generator A |
+
+All generator numbers: 1,544 held-out structures, 128 samples each, formulas from mass.
+
+### End-to-end model: longer training kept helping
+
+| Schedule | Snapshot | hit@128 | top-1 | MRR@25 |
+| :--- | :--- | :--- | :--- | :--- |
+| 120k steps | final | 0.306 | 0.071 | 0.124 |
+| 240k steps | 200k | 0.319 | 0.106 | 0.165 |
+| 400k steps | 320k | 0.300 | 0.120 | **0.177** |
+
+### In the full pipeline (merge check, 196 held-out queries)
+
+"Base" = the true structure is among the database candidates; "novel" = it is removed, so only a generated
+structure can be right.
+
+| Generator | Base MRR@25 | Novel MRR@25 |
+| :--- | :--- | :--- |
+| none | 0.767 | 0.055 |
+| generator A | 0.792 | 0.106 |
+| generator B | 0.791 | 0.120 |
+| end-to-end (240k schedule) | 0.789 | **0.137** |
+
+## Next GPU work
+
+Planned once leaderboard feedback on the builds above is in: retraining the end-to-end model in the directions the
+leaderboard confirms, longer schedules (still improving at 400k steps), and seed checks. Every run is planned in
+advance, the droplet exists only while runs are active, and results land in this repo.

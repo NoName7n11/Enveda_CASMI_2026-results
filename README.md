@@ -80,6 +80,11 @@ Public LB uses ~31% of the hidden test set; final ranking uses the remaining 69%
 
 Two parallel tracks since 2026-11-02: System v2 (own original pipeline, kept reproducible) and a public-baseline track (being audited and rebuilt for eligibility — see note below). Final submission choice is not locked.
 
+## Compute
+
+GPU work on an AMD Instinct MI300X (AMD Developer Cloud): hours used, what was trained and the held-out results are in
+[COMPUTE.md](COMPUTE.md).
+
 ## Offline validation
 
 MRR@25 on held-out structures that never appear in training. "Random" = expected MRR@25 of a random ordering of the same candidate lists (the floor a model must beat).
