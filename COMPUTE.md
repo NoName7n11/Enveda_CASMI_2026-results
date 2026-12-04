@@ -10,15 +10,14 @@ competition rule 6.b (code may only be shared publicly on Kaggle during the comp
 | :--- | :--- |
 | Instance | AMD Developer Cloud droplet, 1× AMD Instinct MI300X (192 GB HBM3), 20 vCPU, 235 GB RAM |
 | Software | PyTorch on ROCm (Docker) |
-| Period | 2026-12-03 05:38 UTC → ongoing (wind-down 2026-12-04) |
-| GPU hours | ≈ 28 h by 2026-12-04 09:45 UTC |
-| Credit | ≈ $56 of the $100 grant at $1.99/h |
+| Period | 2026-12-03 05:38 UTC → 2026-12-04 ≈ 17:40 UTC (droplet destroyed after a verified export) |
+| GPU hours | ≈ 36 h in total |
+| Credit | ≈ $72 of the $100 grant at $1.99/h; ≈ $28 kept for runs planned after leaderboard feedback |
 | Load | Close to 100 % for almost the whole period, usually two training jobs at once (192 GB lets them run side by side without gradient accumulation) |
 | Lost time | ≈ 1 h on 2026-12-03: two GPU hangs while several processes shared the device (100 % reported activity at ~270 W, no driver errors). Jobs restarted from checkpoints; capped at two concurrent jobs afterwards, no further hangs. |
 
-Billing note: the credit is charged per hour from droplet creation until it is destroyed, busy or idle. To keep the
-remaining credit, all checkpoints and results are archived (private Kaggle datasets, sha256 manifests) and the
-droplet is destroyed between planned runs.
+Billing note: the credit is charged per hour from droplet creation until it is destroyed, busy or idle. After the planned work, all checkpoints and results were archived (8 private Kaggle datasets with sha256
+manifests, each checked file-by-file) and the droplet was destroyed; it is re-created only for planned runs.
 
 ## What it trained
 
@@ -27,7 +26,7 @@ droplet is destroyed between planned runs.
 | Reproduction of a published spectrum → fingerprint model from its public training code, 3 seeds | Competition eligibility: shows a shared model weight can be regenerated from public code and data | Selection score 0.6008 / 0.5946 / 0.5956 vs the authors' 0.5962 (all metrics within ~0.01) |
 | 4.5× larger variant of the same fingerprint model | Capacity check for the database-search channel | Same quality as the base model (0.5965); as a third bank member +0.007 MRR@25 on a 200-query replica panel |
 | Larger de novo structure generators (fingerprint + formula → structure) | Structures that are in no candidate database | Generator A → B: hit@128 0.093 → 0.128, MRR@25 0.058 → 0.075 |
-| End-to-end spectrum → structure model (spectrum encoder fine-tuned jointly with the generator), schedules up to 400k steps | Same, conditioned on the spectrum directly | MRR@25 **0.177**, top-1 0.120, hit@128 0.30 — ≈ 3× generator A |
+| End-to-end spectrum → structure model (spectrum encoder fine-tuned jointly with the generator), schedules up to 400k steps, plus a seed check and a final model trained on all structures | Same, conditioned on the spectrum directly | MRR@25 **0.177**, top-1 0.120, hit@128 0.30 — ≈ 3× generator A |
 
 All generator numbers: 1,544 held-out structures, 128 samples each, formulas from mass.
 
@@ -50,6 +49,7 @@ structure can be right.
 | generator A | 0.792 | 0.106 |
 | generator B | 0.791 | 0.120 |
 | end-to-end (240k schedule) | 0.789 | **0.137** |
+| end-to-end, two seeds pooled | 0.786 | 0.144 |
 
 ## Next GPU work
 
