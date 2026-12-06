@@ -80,6 +80,7 @@ predict 2D chemical structures (SMILES) from LC-MS/MS spectra, scored by MRR@25.
 | 2026-12-06 | P1 + analog-structure channel re-enabled with our own retrained ranker (LightGBM, trained on train.parquet with public code) (P4) | 0.496 |
 | 2026-12-06 | P1 + own end-to-end spectrum-to-structure generator feeding the PubChem channel (P2) | 0.494 |
 | 2026-12-06 | P2 + own bigger fingerprint model in the PubChem search bank (P3) | 0.488 |
+| 2026-12-06 | Compliant 0.522 base with the shipped search bank instead of ours (P6a) | 0.481 |
 
 Public LB uses ~31% of the hidden test set; final ranking uses the remaining 69%.
 
