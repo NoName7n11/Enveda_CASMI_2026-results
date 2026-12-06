@@ -77,6 +77,7 @@ predict 2D chemical structures (SMILES) from LC-MS/MS spectra, scored by MRR@25.
 | 2026-12-02 | G27 (beta 0) + own learned ranker for the PubChem channel (LightGBM trees trained on held-out train structures) (G28) | 0.457 |
 | 2026-12-06 | Public 0.522 notebook (V66AG lineage) rebuilt with our compliance patches: components without public training code replaced, analog channel off (P1) | **0.497** |
 | 2026-12-06 | P1 with the popularity prior allowed to change rank 1 (APRIOR_KEEP1 off) (P1b) | 0.493 |
+| 2026-12-06 | P1 + analog-structure channel re-enabled with our own retrained ranker (LightGBM, trained on train.parquet with public code) (P4) | 0.496 |
 
 Public LB uses ~31% of the hidden test set; final ranking uses the remaining 69%.
 
