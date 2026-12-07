@@ -85,6 +85,7 @@ predict 2D chemical structures (SMILES) from LC-MS/MS spectra, scored by MRR@25.
 | 2026-12-07 | P1 + late-reranker revert for weak molecules from a public notebook (P5) | 0.494 |
 | 2026-12-07 | P1 + a public notebook's DreaMS fill list (diagnostic; not compliant, measurement only) (P6b) | 0.497 |
 | 2026-12-07 | P1 on a clean input subset only (no mixed public bundle mounted) (P9c) | 0.497 |
+| 2026-12-07 | P5 + our fine-tuned FIORA forward model as an extra isomer re-scorer (P10) | 0.495 |
 
 Public LB uses ~31% of the hidden test set; final ranking uses the remaining 69%.
 
