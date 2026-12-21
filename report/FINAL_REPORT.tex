@@ -106,7 +106,7 @@ what it cost, and what the result actually says\par}
 \textbf{Results}     & 2026-12-15 \\
 \textbf{This report} & 2026-12-21 \\
 \textbf{Public repo} & \url{github.com/NoName7n11/Enveda_CASMI_2026-results} \\
-\textbf{Private repo} & \url{github.com/NoName7n11/Enveda_CASMI_2026} (code, notebooks, working log) \\
+\textbf{Private repo} & \url{github.com/NoName7n11/Enveda_CASMI_2026} (full history and notebooks) \\
 \end{tabular}
 
 \vspace{1.4cm}
@@ -1204,17 +1204,19 @@ Prize won & \$0 \\
 \midrule
 \url{github.com/NoName7n11/Enveda_CASMI_2026-results} \textbf{(public)} & This report (PDF,
 \LaTeX{} and Markdown), the per-winner gap analysis, \texttt{EXPERIMENTS.md},
-\texttt{FINALS.md}, the compute log, and the full public leaderboard history. \\
-\url{github.com/NoName7n11/Enveda_CASMI_2026} \textbf{(private)} & Full code: 844 commits,
-174 notebooks, the 1,803-line working log. Branch \texttt{transformers-approach} holds the
-competition work. \\
+\texttt{FINALS.md}, the compute log, the working log (\texttt{LOG.md}), the source code
+(\texttt{code/}), and the full public leaderboard history. \\
+\url{github.com/NoName7n11/Enveda_CASMI_2026} \textbf{(private)} & Full history: 844 commits
+and the 174 generated notebooks. Branch \texttt{transformers-approach} holds the competition
+work. \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
 The code repository was private during the competition (sharing policy: results only until
-the 2026-12-14 deadline) and remains private. The curated results repository is the public
-record of the project.
+the 2026-12-14 deadline) and remains private. The curated results repository is the public record of the project; it
+omits the generated notebooks (about 1\,MB each, 59 of them embedding other authors' public
+pipelines), which the build scripts in \texttt{code/} regenerate.
 
 \subsection{Sources}
 

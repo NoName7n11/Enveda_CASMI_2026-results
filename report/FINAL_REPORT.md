@@ -5,7 +5,7 @@
 **Team:** `No_Name` (solo entrant, agent-driven development)
 **Active:** 2026-09-22 → 2026-12-14 (deadline) · results 2026-12-15 · this report 2026-12-21
 **Final result:** private **0.357**, rank **4013 of 7276** · public **0.502**, rank **3155**
-**Public repo:** [NoName7n11/Enveda_CASMI_2026-results](https://github.com/NoName7n11/Enveda_CASMI_2026-results) · **Private repo:** `NoName7n11/Enveda_CASMI_2026` (code, notebooks, working log)
+**Public repo:** [NoName7n11/Enveda_CASMI_2026-results](https://github.com/NoName7n11/Enveda_CASMI_2026-results) · **Private repo:** `NoName7n11/Enveda_CASMI_2026` (full history and notebooks)
 **Winner:** MarvinTMB, private 0.509 — gap **−0.152**
 
 This report is a complete account of the project: the problem, what was built, what was
@@ -826,10 +826,10 @@ The transferable lesson, stated as plainly as possible:
 
 | Repo | Contents | Visibility |
 | :--- | :--- | :--- |
-| [Enveda_CASMI_2026-results](https://github.com/NoName7n11/Enveda_CASMI_2026-results) | This report (PDF, LaTeX, Markdown), per-winner gap analysis, EXPERIMENTS.md, FINALS.md, compute log, full public leaderboard history. | public |
-| `Enveda_CASMI_2026` | Full code: 844 commits, 174 notebooks, the 1,803-line working log. Branch `transformers-approach` holds the competition work. | private |
+| [Enveda_CASMI_2026-results](https://github.com/NoName7n11/Enveda_CASMI_2026-results) | This report (PDF, LaTeX, Markdown), per-winner gap analysis, EXPERIMENTS.md, FINALS.md, compute log, working log (LOG.md), source code (`code/`), full public leaderboard history. | public |
+| `Enveda_CASMI_2026` | Full history: 844 commits and the 174 generated notebooks. Branch `transformers-approach` holds the competition work. | private |
 
-The code repo was private during the competition (sharing policy: results only until the 2026-12-14 deadline) and remains private. The curated results repo is the public record of the project.
+The code repo was private during the competition (sharing policy: results only until the 2026-12-14 deadline) and remains private. The curated results repo is the public record of the project; it omits the generated notebooks (about 1 MB each, 59 embedding other authors' public pipelines), which the build scripts in `code/` regenerate.
 ### Sources
 
 - Private and public leaderboards, Kaggle, read 2026-12-21.

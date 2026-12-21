@@ -35,8 +35,13 @@ to 0.502. The best private score (0.363, build G27 v6) came from a build with a 
 | [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) | One row per run: model, data, held-out score, leaderboard score, verdict |
 | [docs/FINALS.md](docs/FINALS.md) | Finals decision sheet |
 | [COMPUTE.md](COMPUTE.md) | GPU compute log (AMD MI300X) |
+| [LOG.md](LOG.md) | Day-by-day working log: what was built, why, and what each result showed |
+| [code/](code/) | Source: `src/` (baseline), `casmi_tf/` (transformer line, build scripts, gates), `casmi_tf_tests/` and `tests/`, `amd/` (MI300X job scripts) |
+| [notebooks/](notebooks/README.md) | Notebooks are not included; see the note there |
 
-The full code, notebooks and day-by-day working log remain in a private repository.
+Code is MIT-licensed (see [LICENSE](LICENSE)). Third-party models, datasets and public notebooks that the
+pipeline builds on keep their own licences, and the competition data (CC BY-NC 4.0) is not redistributed.
+Model weights and data are not included.
 
 ## Leaderboard
 
