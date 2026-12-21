@@ -1,7 +1,7 @@
 # Compute log — AMD Developer Cloud (MI300X)
 
-GPU compute used for this entry, what it produced, and how it was used. The competition has ended; the full code and model weights remain in a private repository, so this
-log reports results only.
+GPU compute used for this entry, what it produced, and how it was used. The competition has ended. The code is in [`code/`](code/) (see `code/amd/` for the job scripts); model weights
+and data are not published.
 
 A second droplet (2026-12-06 → 12-07, about 9.4 h, about $19) was used for fine-tuning a published forward
 fragmentation model on public data; total across both droplets about 45 h and about $91 of the $100 credit.

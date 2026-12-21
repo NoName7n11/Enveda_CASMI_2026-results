@@ -43,6 +43,15 @@ Code is MIT-licensed (see [LICENSE](LICENSE)). Third-party models, datasets and 
 pipeline builds on keep their own licences, and the competition data (CC BY-NC 4.0) is not redistributed.
 Model weights and data are not included.
 
+### Security note
+
+These are reference scripts from a competition, not a hardened library. A few of them (`casmi_tf/e2e.py`,
+`e2_dreams.py`, `z5_scorer.py`, and some tests) load PyTorch checkpoints with `weights_only=False`, and several
+others use `pickle`/`joblib`. Unpickling a file executes code embedded in it, so **only run these scripts on
+checkpoints and data you produced yourself or obtained from a source you trust, and check their SHA-256**.
+`casmi_tf/train_fpnet.py` loads checkpoints with `weights_only=True` and refuses anything else unless you set
+`CASMI_ALLOW_UNSAFE_LOAD=1` for a file you have verified.
+
 ## Leaderboard
 
 | Date | Submission | Public LB (MRR@25) |

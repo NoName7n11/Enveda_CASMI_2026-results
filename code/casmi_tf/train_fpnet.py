@@ -24,6 +24,26 @@ import torch
 import torch.nn.functional as F
 
 
+def load_ckpt(path):
+    """torch.load without arbitrary-code unpickling.
+
+    Loads with weights_only=True and allowlists the numpy scalar/dtype types that shipped checkpoints keep in their
+    extras. If that still fails, raise: the unsafe pickle path is opt-in (CASMI_ALLOW_UNSAFE_LOAD=1), for a file whose
+    origin you have verified (pin its SHA-256), never a silent fallback.
+    """
+    mod = getattr(np, "_core", None) or np.core  # numpy >= 2 renamed numpy.core
+    allow = [np.dtype, mod.multiarray.scalar] + [type(np.dtype(t)) for t in ("float32", "float64", "int32", "int64", "bool")]
+    try:
+        with torch.serialization.safe_globals(allow):
+            return torch.load(path, map_location="cpu", weights_only=True)
+    except Exception as e:
+        if os.environ.get("CASMI_ALLOW_UNSAFE_LOAD") != "1":
+            raise RuntimeError(f"{path}: not loadable with weights_only=True ({e}). If you trust this file, "
+                               "verify its SHA-256 and re-run with CASMI_ALLOW_UNSAFE_LOAD=1") from e
+        print(f"[warn] unsafe unpickle of {path} (CASMI_ALLOW_UNSAFE_LOAD=1)", flush=True)
+        return torch.load(path, map_location="cpu", weights_only=False)
+
+
 def write_split(hold_keys=()):
     """work/split.parquet over train_structs: fold 'np' for held-out structures, else 'train'."""
     st = pd.read_parquet("work/train_structs.parquet", columns=["sid", "inchikey14"])
@@ -164,10 +184,7 @@ def main():
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     t0 = time.time()
     if a.like and not a.dreams:
-        try:
-            ck = torch.load(a.like, map_location="cpu", weights_only=True)
-        except Exception:  # ponytail: shipped checkpoints store numpy scalars in their extras; trusted Kaggle input
-            ck = torch.load(a.like, map_location="cpu", weights_only=False)
+        ck = load_ckpt(a.like)
         a.d, a.layers, a.heads = ck["d"], ck["layers"], ck.get("heads", 8)
         print("reference checkpoint:", {k: v for k, v in ck.items() if k != "model" and not torch.is_tensor(v)}, flush=True)
         del ck
@@ -204,7 +221,7 @@ def main():
         opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01)
         save = fpnet.save_ckpt
     if a.init:
-        sd = torch.load(a.init, map_location="cpu", weights_only=False)["model"]
+        sd = load_ckpt(a.init)["model"]
         print("init from", a.init, load_init(model, sd), flush=True)
     if a.tta:
         assert a.init, "--tta evaluates a trained checkpoint: pass --init"
