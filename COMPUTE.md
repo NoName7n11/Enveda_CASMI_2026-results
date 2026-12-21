@@ -1,8 +1,10 @@
 # Compute log — AMD Developer Cloud (MI300X)
 
-GPU compute used for this entry, what it produced, and how it was used. Results only, as for the rest of this repo:
-code, model weights and method write-ups stay private until the competition ends (2026-12-14) under Kaggle
-competition rule 6.b (code may only be shared publicly on Kaggle during the competition).
+GPU compute used for this entry, what it produced, and how it was used. The competition has ended; the full code and model weights remain in a private repository, so this
+log reports results only.
+
+A second droplet (2026-12-06 → 12-07, about 9.4 h, about $19) was used for fine-tuning a published forward
+fragmentation model on public data; total across both droplets about 45 h and about $91 of the $100 credit.
 
 ## Hardware and usage
 

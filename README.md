@@ -1,11 +1,42 @@
-# Enveda CASMI 2026 — Results
+# Enveda CASMI 2026 — Results and retrospective
 
-Results log for my entry in the Kaggle competition
+Public record of my entry in the Kaggle competition
 [Enveda CASMI 2026 – Molecule ID From Mass Spectra](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra):
 predict 2D chemical structures (SMILES) from LC-MS/MS spectra, scored by MRR@25.
+The competition closed on 2026-12-14.
 
-**Results only.** Code, models and method write-ups stay private until the competition ends
-(final submission deadline: 2026-12-14). They'll be published after that.
+## Final result
+
+| Board | Score (MRR@25) | Rank |
+| :--- | :--- | :--- |
+| **Private** (69 % of the test set, decides the result) | **0.357** | **4013 of 7276** |
+| Public (31 %, about 125 molecules) | 0.502 | 3155 |
+
+The winner scored 0.509 privately, a gap of 0.152. Both selected finals (P9c, P1) scored 0.357 privately.
+Every submission I made landed between 0.318 and 0.363 privately, while the public score rose from 0.199
+to 0.502. The best private score (0.363, build G27 v6) came from a build with a *lower* public score.
+
+| Build | Public | Private |
+| :--- | :--- | :--- |
+| P12 (public 0.531 lineage + compliance patches) | 0.502 | 0.357 |
+| P9c / P1 (the two finals) | 0.497 | 0.357 |
+| P2 (own end-to-end generator) | 0.494 | 0.362 |
+| P6a (shipped search bank) | 0.481 | 0.362 |
+| G27 v6 (own de novo generator) | 0.474 | 0.363 |
+| G24e | 0.455 | 0.351 |
+| G21 | 0.454 | 0.346 |
+
+## What is in this repo
+
+| Path | Contents |
+| :--- | :--- |
+| [report/FINAL_REPORT.pdf](report/FINAL_REPORT.pdf) | Full retrospective: problem, timeline, what was built, decisions, cost, what should have been done (LaTeX source and Markdown copy alongside) |
+| [docs/WINNERS_ANALYSIS.md](docs/WINNERS_ANALYSIS.md) | Per-winner gap analysis from the published private-leaderboard write-ups |
+| [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) | One row per run: model, data, held-out score, leaderboard score, verdict |
+| [docs/FINALS.md](docs/FINALS.md) | Finals decision sheet |
+| [COMPUTE.md](COMPUTE.md) | GPU compute log (AMD MI300X) |
+
+The full code, notebooks and day-by-day working log remain in a private repository.
 
 ## Leaderboard
 
@@ -87,9 +118,9 @@ predict 2D chemical structures (SMILES) from LC-MS/MS spectra, scored by MRR@25.
 | 2026-12-07 | P1 on a clean input subset only (no mixed public bundle mounted) (P9c) | 0.497 |
 | 2026-12-07 | P5 + our fine-tuned FIORA forward model as an extra isomer re-scorer (P10) | 0.495 |
 
-Public LB uses ~31% of the hidden test set; final ranking uses the remaining 69%.
+Public LB uses ~31% of the hidden test set; the final ranking used the remaining 69%. Private scores for the builds that matter are in the table above.
 
-Two parallel tracks since 2026-11-02: System v2 (own original pipeline, kept reproducible) and a public-baseline track (being audited and rebuilt for eligibility — see note below). Final submission choice is not locked.
+Two parallel tracks since 2026-11-02: System v2 (own original pipeline, kept reproducible) and a public-baseline track (audited and rebuilt for eligibility). Finals chosen on 2026-12-09: P9c v3 and P1 v2.
 
 ## Compute
 
@@ -115,4 +146,7 @@ MRR@25 on held-out structures that never appear in training. "Random" = expected
 - **2026-10-17** Own end-to-end system (v2): first submission
 - **2026-10-30** Best public LB, own system: 0.330 (later 0.335 on 2026-10-31)
 - **2026-11-01** Started a second track: reproducing and auditing a strong public baseline pipeline for competition-eligibility compliance (host requires original training code for every model weight used)
-- **2026-12-14** Final submission deadline → code and write-ups published here
+- **2026-12-09** Finals locked (P9c v3, P1 v2)
+- **2026-12-14** Final submission deadline
+- **2026-12-15** Results: private 0.357, rank 4013 of 7276
+- **2026-12-21** Winner write-ups analysed; retrospective report written

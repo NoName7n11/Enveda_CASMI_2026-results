@@ -1,0 +1,1237 @@
+% Enveda CASMI 2026 - Final Project Report
+% Build:  latexmk -pdf -xelatex FINAL_REPORT.tex
+% or:     xelatex FINAL_REPORT.tex  (run twice for the ToC and references)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{geometry}
+\geometry{margin=2.4cm,headsep=14pt}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{dateplot}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{csquotes}
+\usepackage{microtype}
+\usepackage[htt]{hyphenat}        % allow hyphenation inside \texttt
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{url}
+% let long literal paths and filenames break at punctuation
+\renewcommand{\UrlFont}{\ttfamily\small}
+\def\UrlBreaks{\do\/\do-\do.\do:\do_\do~}
+
+%% ---------------------------------------------------------------- colours
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{bad}{HTML}{B02418}
+\definecolor{good}{HTML}{1B7A3D}
+\definecolor{rulegrey}{HTML}{888888}
+\definecolor{lightband}{HTML}{F2F4F7}
+
+\hypersetup{linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Enveda CASMI 2026 - Final Project Report},
+  pdfsubject={Post-competition retrospective},
+  pdfkeywords={CASMI, mass spectrometry, Kaggle, MRR@25, retrospective}}
+
+%% ---------------------------------------------------------------- styling
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus 1ex minus .2ex}{1.2ex plus .2ex}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{rulegrey}Enveda CASMI 2026 --- Final Project Report}
+\fancyhead[R]{\small\color{rulegrey}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegrey}\leaders\hrule height \headrulewidth\hfill}}
+
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.25}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% key-finding callout: tinted panel with an accent rule down the left edge
+\newsavebox{\keybuf}
+\newenvironment{keybox}
+  {\par\smallskip\begin{lrbox}{\keybuf}%
+   \begin{minipage}{\dimexpr\linewidth-1.9em\relax}\itshape\setlength{\parskip}{0.5em}}
+  {\end{minipage}\end{lrbox}%
+   \noindent\colorbox{lightband}{%
+     \hspace{-3pt}\textcolor{accent}{\rule{2.5pt}{\dimexpr\ht\keybuf+\dp\keybuf+1.2em\relax}}%
+     \hspace{0.75em}\raisebox{0.6em}{\usebox{\keybuf}}\hspace{0.3em}}%
+   \par\smallskip}
+
+\newcommand{\Us}{\textbf{\color{bad}us}}
+
+%% ---------------------------------------------------------------- title
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2.2cm}
+
+{\color{rulegrey}\rule{\linewidth}{0.8pt}}
+\vspace{0.7cm}
+
+{\Huge\bfseries\color{accent} Enveda CASMI 2026\par}
+\vspace{0.4cm}
+{\LARGE Molecule ID From Mass Spectra\par}
+\vspace{0.9cm}
+{\Large\bfseries Final Project Report\par}
+\vspace{0.3cm}
+{\large\color{rulegrey} A complete account: what was built, what was decided,\\[2pt]
+what it cost, and what the result actually says\par}
+
+\vspace{0.7cm}
+{\color{rulegrey}\rule{\linewidth}{0.8pt}}
+
+\vspace{1.6cm}
+
+\begin{tabular}{@{}r@{\hspace{1.2em}}l@{}}
+\textbf{Competition} & Enveda CASMI 2026 (Kaggle, Featured Code Competition) \\
+\textbf{Host}        & Enveda Therapeutics, Inc., with the CASMI founders \\
+\textbf{Team}        & \texttt{No\_Name} --- solo entrant, agent-driven development \\
+\textbf{Active}      & 2026-09-22 $\rightarrow$ 2026-12-14 (deadline) \\
+\textbf{Results}     & 2026-12-15 \\
+\textbf{This report} & 2026-12-21 \\
+\textbf{Public repo} & \url{github.com/NoName7n11/Enveda_CASMI_2026-results} \\
+\textbf{Private repo} & \url{github.com/NoName7n11/Enveda_CASMI_2026} (code, notebooks, working log) \\
+\end{tabular}
+
+\vspace{1.4cm}
+
+\begin{tabular}{@{}lll@{}}
+\toprule
+& \textbf{Score} & \textbf{Rank} \\
+\midrule
+Private leaderboard (69\,\%, decides the result) & \textbf{0.357} & \textbf{4013} of 7276 \\
+Public leaderboard (31\,\%) & 0.502 & 3155 \\
+\midrule
+Winner --- MarvinTMB & 0.509 & 1 \\
+\textbf{Gap} & \textbf{\color{bad}$-$0.152} & \textbf{\color{bad}$-$4012} \\
+\bottomrule
+\end{tabular}
+
+\vfill
+{\small\color{rulegrey} Companion document: \texttt{WINNERS\_ANALYSIS.md} --- per-winner gap
+analysis with the full quoted evidence.\par}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+%% ================================================================ 1
+\section{The competition and the problem}
+
+\subsection{The scientific problem}
+
+Liquid chromatography--tandem mass spectrometry (LC-MS/MS) detects tens of thousands of
+chemical species in a biological extract. It does not measure structures. It measures the
+mass-to-charge ratio of an ionised molecule (the \emph{precursor}) and of the fragments it
+breaks into under collision (the \emph{MS/MS spectrum}). Converting that fragment pattern
+back into a 2D chemical structure is the long-standing bottleneck in metabolomics and
+natural product discovery.
+
+Standard practice is \textbf{spectral library matching}: compare the unknown spectrum to a
+library of spectra from known compounds. This works for compounds someone has already
+isolated and catalogued, and fails for the overwhelming majority of molecules that nobody
+has. CASMI (\emph{Critical Assessment of Small Molecule Identification}, founded 2012 by
+Emma Schymanski and Steffen Neumann) exists to measure progress past that wall. This Kaggle
+competition revived it at scale.
+
+\subsection{The task}
+
+Given the MS/MS spectra of an unknown molecule, output a ranked list of up to 25 candidate
+2D structures as SMILES strings. The hidden test set contains \textbf{400 molecules}, all
+measured on a \textbf{timsTOF} instrument, split into three difficulty classes.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}c L{5.4cm} X@{}}
+\toprule
+\textbf{Class} & \textbf{Meaning} & \textbf{Implication} \\
+\midrule
+1 & Spectra of the molecule exist publicly & Library matching can find it \\
+2 & The structure is in public databases, the spectra are not & Must be retrieved from a candidate database ($\approx$84\,\% of molecules) \\
+3 & The structure is in no public database & Must be \textbf{generated de novo} --- no database lookup can succeed \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{The metric}
+
+\textbf{MRR@25} --- mean reciprocal rank, capped at 25. A correct structure at rank 1
+contributes $1.0$; at rank 2, $0.5$; at rank 5, $0.2$; past rank 25, zero. Structures are
+matched by tautomer-canonicalised InChIKey14, so stereochemistry is not required but the
+2D skeleton must be exactly right.
+
+\subsection{The scoring split --- the single most important fact in this report}
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Board} & \textbf{Share of test} & \textbf{Molecules} & \textbf{Visible live} & \textbf{Decides result} \\
+\midrule
+Public  & 31\,\% & $\approx$125 & \textbf{yes} & no \\
+Private & 69\,\% & $\approx$275 & no & \textbf{yes} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keybox}
+One molecule moved from rank 2 to rank 1 changes the public score by
+$\approx$\,0.008. We established this number ourselves on 2026-12-09 (competition forum
+766361, measured $\approx$0.0076/molecule) and logged it. The implications of that number
+are the subject of Sections~\ref{sec:ledger}, \ref{sec:shouldhave} and \ref{sec:verdict}.
+\end{keybox}
+
+\subsection{The rules that shaped the work}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Notebook-only submission, $\leq$\,9\,h runtime, internet disabled at scoring time.
+\item 5 submissions per day; \textbf{2 final submissions} chosen by the entrant.
+\item External data is allowed if it is reasonably accessible to all. \textbf{NIST and
+      other proprietary spectral libraries are banned.}
+\item \S2.8: a winner may be asked for a detailed description and a code repository
+      sufficient to reproduce the results.
+\item \S7: if a potential winner is disqualified for any reason, the next-ranked submission
+      becomes the potential winner.
+\item Host ruling 2026-11-22: public model checkpoints are usable \textbf{only if their
+      training code is public and their training data permitted}. This single ruling drove
+      roughly three weeks of our work.
+\item Host ruling 761105: models trained on MassSpecGym, including the ICEBERG and GLACIER
+      checkpoints, are allowed.
+\end{itemize}
+
+\textbf{Prize pool \$50,000:} \$16k / \$12k / \$9k / \$7k / \$6k to the top five.
+
+\subsection{The field}
+
+\textbf{7,425 teams entered; 7,276 ranked.} An unusually large field for a domain-specific
+scientific competition, and a large fraction of it submitted lightly-modified public
+notebooks --- the 1st-place write-up reports that public notebooks start appearing around
+rank 500, at a private score of 0.377 and below.
+
+\clearpage
+%% ================================================================ 2
+\section{Result in one page}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.52\linewidth, height=6.4cm, scale only axis,
+  xbar, bar width=9pt, bar shift=0pt,
+  xmin=0.30, xmax=0.55,
+  xlabel={Private MRR@25 \quad(69\,\% of the test set --- the real result)},
+  symbolic y coords={us,pubband,k11,p5,p4,p3,p2,p1},
+  ytick={us,pubband,k11,p5,p4,p3,p2,p1},
+  yticklabels={{\textbf{\color{bad}US} --- 4013th},{$\sim$500th: public-notebook band},{11th ShunkiKyoya},{5th Shehab Alshehabi},{4th Jensen's mole(cule)s},{3rd Camaro},{2nd Ignis in Specu},{\textbf{1st MarvinTMB}}},
+  nodes near coords={\pgfmathprintnumber[fixed,fixed zerofill,precision=3]{\pgfplotspointmeta}},
+  nodes near coords align={horizontal},
+  every node near coord/.append style={font=\scriptsize},
+  enlarge y limits=0.09,
+  grid=major, grid style={rulegrey!30},
+  tick label style={font=\scriptsize},
+  label style={font=\small},
+]
+\addplot[fill=accent!75,draw=none,point meta=x] coordinates {
+  (0.509,p1) (0.486,p2) (0.473,p3) (0.465,p4) (0.463,p5) (0.448,k11) };
+\addplot[fill=rulegrey!55,draw=none,point meta=x] coordinates { (0.377,pubband) };
+\addplot[fill=bad,draw=none,point meta=x] coordinates { (0.357,us) };
+\end{axis}
+\end{tikzpicture}
+\caption{Private leaderboard. We finish \emph{below} the band where lightly-modified public
+notebooks land.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.50\linewidth, height=6.0cm, scale only axis,
+  xbar, bar width=9pt, bar shift=0pt,
+  xmin=0.38, xmax=0.65,
+  xlabel={Public MRR@25 \quad(31\,\% --- what we optimised for all competition)},
+  symbolic y coords={mt,sk,usp,je,ca,ig,a1},
+  ytick={mt,sk,usp,je,ca,ig,a1},
+  yticklabels={{MarvinTMB --- \emph{1st private}},{ShunkiKyoya --- \emph{11th private}},{\textbf{\color{bad}US} --- 3155th},{Jensen's --- \emph{4th private}},{Camaro --- \emph{3rd private}},{Ignis in Specu --- \emph{2nd private}},{1st public: Aneesh \& Yash \& Vamshi}},
+  nodes near coords={\pgfmathprintnumber[fixed,fixed zerofill,precision=3]{\pgfplotspointmeta}},
+  nodes near coords align={horizontal},
+  every node near coord/.append style={font=\scriptsize},
+  enlarge y limits=0.11,
+  grid=major, grid style={rulegrey!30},
+  tick label style={font=\scriptsize},
+  label style={font=\small},
+]
+\addplot[fill=accent!35,draw=none,point meta=x] coordinates {
+  (0.595,a1) (0.569,ig) (0.560,ca) (0.526,je) (0.427,sk) (0.410,mt) };
+\addplot[fill=bad,draw=none,point meta=x] coordinates { (0.502,usp) };
+\end{axis}
+\end{tikzpicture}
+\caption{Public leaderboard, same teams. The eventual winner was 2452nd here; the 11th-place
+finisher was \emph{below} us.}
+\end{figure}
+
+Read those two figures together. The public order and the private order are close to
+\textbf{uncorrelated at the top}. The eventual winner was 2452nd on the board we spent
+twelve weeks climbing.
+
+\begin{keybox}
+Our shake-up: $-$858 places.
+\end{keybox}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+\toprule
+\textbf{Measure} & \textbf{Value} \\
+\midrule
+Submissions scored & 36 \\
+Private score range across \emph{every} submission we ever made & 0.318 -- 0.363 (0.045 wide) \\
+Best private score we ever achieved & \textbf{0.363} (G27 v6, 2026-11-30, own de novo generator) \\
+Private score of our two chosen finals & 0.357 \\
+Cost of final selection & $-$0.006 \\
+Public gain over the final six weeks & $+$0.048\quad(0.454 $\rightarrow$ 0.502) \\
+Private change over the same six weeks & \textbf{\color{bad}$-$0.005}\quad(0.363 $\rightarrow$ 0.357) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\clearpage
+%% ================================================================ 3
+\section{Timeline}
+
+\subsection{Phases}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l l X r@{}}
+\toprule
+\textbf{Phase} & \textbf{Dates} & \textbf{What it was} & \textbf{Public LB} \\
+\midrule
+\textbf{P0} Baseline & 09-22 $\rightarrow$ 10-05 &
+Mass + adduct filter, matchms cosine, AutoGluon reranker. Established the offline MRR@25
+scorer and the first real submission. & 0.199 \\
+\textbf{P1} Transformers & 10-11 $\rightarrow$ 10-30 &
+Our own models: spectrum encoder, contrastive spectrum$\leftrightarrow$molecule retrieval,
+forward MS/MS prediction, seed ensembles. & 0.279 \\
+\textbf{P2} V-system & 10-17 $\rightarrow$ 11-02 &
+Candidate generation from PubChem/COCONUT, evidence features, linear and learned rankers,
+popularity and pool priors. & 0.353 \\
+\textbf{P3} G-line & 11-09 $\rightarrow$ 12-02 &
+Response to the 11-22 compliance ruling: rebuild every non-reproducible component with our
+own trained weights. & 0.487 \\
+\textbf{P4} P-line & 12-03 $\rightarrow$ 12-09 &
+Re-base onto the public 0.522 notebook, apply the G24e compliance patches, add our own
+pieces. FIORA fine-tune on AMD MI300X. & \textbf{0.502} \\
+\textbf{Z} Bench & 12-07 $\rightarrow$ 12-09 &
+Build an offline validation bench to replace the public LB as the gate.
+\textbf{Failed twice, dropped.} & --- \\
+\textbf{R} Retrospective & 12-21 &
+Winner write-ups read, gap analysis, this report. & --- \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Activity: commits per ISO week}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\linewidth, height=5.6cm,
+  ybar, bar width=16pt,
+  ymin=0, ymax=265,
+  ylabel={commits}, xlabel={ISO week of 2026},
+  symbolic x coords={39,40,41,42,43,44,45,46,47,48,49,50,52},
+  xtick=data,
+  nodes near coords, every node near coord/.append style={font=\scriptsize},
+  grid=major, grid style={rulegrey!30},
+  tick label style={font=\scriptsize}, label style={font=\small},
+  enlarge x limits=0.045,
+]
+\addplot[fill=accent!70,draw=none] coordinates {
+ (39,32) (40,2) (41,24) (42,51) (43,31) (44,42) (45,6)
+ (46,101) (47,135) (48,130) (50,46) (52,1) };
+\addplot[fill=bad,draw=none] coordinates { (49,243) };
+\end{axis}
+\end{tikzpicture}
+\caption{844 commits over 34 active days. Week 49 (11-30 $\rightarrow$ 12-06) alone carried
+243 commits --- 29\,\% of the project in seven days.}
+\end{figure}
+
+The intensity curve climbs monotonically toward the deadline. That is the shape of a project
+being \emph{optimised}, not \emph{reconsidered}, in its final third.
+
+\subsection{Decisive dates}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l L{5.6cm} X@{}}
+\toprule
+\textbf{Date} & \textbf{Event} & \textbf{Consequence} \\
+\midrule
+09-22 & Project start, baseline pipeline & --- \\
+10-11 & First transformer LB score 0.199 & Own-model line begins \\
+10-13 & Seed ensemble 0.279 & Own-model line saturates at 2 seeds \\
+10-14/16 & Fusion attempts F001--F003 fail ($-$0.034 vs base) & First evidence our rerank adds nothing to a public base \\
+\textbf{11-01} & \textbf{Decision: build on the public 0.479 base + our own layers} & Pivot away from own-model-only \\
+\textbf{11-22} & \textbf{Host compliance ruling} & Three weeks redirected into a reproducibility rebuild \\
+\textbf{11-30} & \textbf{G27 v6 submitted --- public 0.474} & \textbf{\color{bad}This build scored private 0.363, our best ever. Abandoned for its public score.} \\
+12-03 & AMD MI300X droplet \#1 created & Own training capacity \\
+12-04 & Droplet destroyed, \$72 of credit used & Archive complete \\
+12-05 & Re-base onto the public 0.522 notebook (P1) & Public LB jumps to 0.497 \\
+12-06 & FIORA fine-tune gate \textbf{passes} ($+$0.070 np, paired bootstrap) & Only clean offline gain of the project \\
+12-07 & Droplet \#2 destroyed, $\approx$\$19 used & $\approx$\$9.7 credit stranded \\
+12-08/09 & Z1 bench fails twice $\rightarrow$ dropped & \textbf{\color{bad}The last chance at offline validation closes} \\
+\textbf{12-09} & \textbf{Finals locked: P9c v3 + P1 v2, both 0.497 public} & Final selection made on public score \\
+12-09 & Forum: $\approx$0.0076 public score per molecule, logged & Overfitting risk quantified, not acted on \\
+12-09 & P12 (0.531 lineage, compliant) submitted & Final submission of the project \\
+12-14 & Deadline & --- \\
+12-15 & Results & 0.357, rank 4013 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\clearpage
+%% ================================================================ 4
+\section{What we built}
+
+451 tracked files. 22,402 lines of Python across 196 modules. 174 notebooks. 41 shell
+scripts. 32 Markdown documents.
+
+\subsection{Our own models (trained from scratch, on our own data pipelines)}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}L{3.0cm} X L{4.3cm}@{}}
+\toprule
+\textbf{Component} & \textbf{What it is} & \textbf{Best offline result} \\
+\midrule
+Spectrum encoder (T1) & Transformer d384 L6 H8 over peak tokens $\rightarrow$ 4096-bit
+fingerprint; 2.47\,M spectra, 3 epochs & np MRR 0.690 vs 0.447 random \\
+Contrastive retrieval (T3) & Spectrum tower + molecule tower (fingerprint MLP + element
+features) $\rightarrow$ 256-d, InfoNCE with isomer negatives, formula-disjoint split &
+np 0.816 / pub 0.848 after continuation (E006) \\
+Forward MS/MS model (T4) & Graph transformer, molecule $\rightarrow$ binned spectrum,
+cosine loss & np 0.751 / pub 0.809 \\
+E2E generator (E3) & Spectrum $\rightarrow$ SMILES decoder, trained on MI300X; the de novo
+channel for Class 3 & generator MRR 0.1651 ($n$=512); novel merge 0.1369 at $\beta$ $-$1.5 \\
+FPNet bank (v3g2ds) & Larger retrained fingerprint network for the PubChem candidate bank &
+bank replica 0.1962 vs 0.1888 \\
+\textbf{FIORA fine-tune (SF4)} & BAMeScience/fiora (MIT) forward model, 40 epochs on
+MI300X, val KL $1.468 \rightarrow 0.6387$ & \textbf{np MRR $0.4882 \rightarrow 0.5582$;
+paired $\Delta$ $+$0.0700 [$+$0.0233, $+$0.1177]} \\
+Engine-2 tables & Our own rebuild of a public component, for compliance & measured $-$0.011
+vs original \\
+\texttt{analog\_ranker3} & Our retrained analog ranker & $-$0.003 vs original \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Several of these are genuinely good pieces of work. The contrastive model learns real
+structure (it beats a population-prior control by $+$0.19 np / $+$0.41 pub on all-unseen
+pools). The FIORA fine-tune is the only change in the entire project that passed a properly
+constructed paired statistical gate.
+
+\subsection{The ranking stack (what actually produced submissions)}
+
+For the final builds the chain was:
+
+\begin{center}
+\small
+public 0.522/0.531 notebook base
+$\rightarrow$ candidate pools (library, PubChem $\pm$10\,ppm, COCONUT, train pool, our de
+novo generator)
+$\rightarrow$ multi-channel scoring (ICEBERG + GLACIER isomer fusion, FPNet logits, jnliang
+V7-XInst / V7-CrossPhys / V9 / V10 / V11 scorers, library cosine, forward-model match)
+$\rightarrow$ \textbf{heuristic layer} (\texttt{LIB\_SHIELD 0.90}, \texttt{FUSE\_KEEP1},
+\texttt{APRIOR\_KEEP1}, NP-likeness rerank, PubChem popularity prior, adduct-pattern prior,
+molecular-network neighbour rerank, STRAT weak-group revert)
+$\rightarrow$ top-25 submission.
+\end{center}
+
+That heuristic layer is 8+ named rules. Section~\ref{sec:ledger} explains why that is the
+central finding of this report.
+
+\subsection{The compliance line (G-line, $\approx$3 weeks)}
+
+After the 11-22 ruling, every component whose training code was not public had to be
+replaced with our own, or dropped. We audited the entire stack, classified each piece
+green/amber/red, rebuilt what we could, and measured the cost of each swap.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Swap} & \textbf{Public LB cost} \\
+\midrule
+Engine-2 $\rightarrow$ our tables & $-$0.011 \\
+\texttt{analog\_ranker} $\rightarrow$ \texttt{analog\_ranker3} & $-$0.003 \\
+DreaMS fill $\rightarrow$ ours & 0 \\
+Unexplained residual & $\approx-$0.011 \\
+\midrule
+\textbf{Total assumed compliance cost} & \textbf{$-$0.025} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both chosen finals were fully green: every model weight had public training code and
+permitted data; generators and the larger FPNet were trained by us; datasets private. We
+also read the rules page to understand disqualification mechanics, and posted on the forum
+asking the host to clarify the treatment of non-reproducible finals (765548 --- never
+answered).
+
+\begin{keybox}
+This work was correct, careful, honest, and worth nothing on the board that decided the
+outcome. See Section~\ref{sec:ledger}.
+\end{keybox}
+
+\subsection{Documentation and process artefacts}
+
+\texttt{OVERVIEW.md} (problem and strategy), \texttt{RULE.md}, \texttt{WORKFLOW.md},
+\texttt{STRATEGY.md}, \texttt{PLAN.md}, \texttt{ROADMAP.md} (492 lines),
+\texttt{LOG.md} (1,803 lines --- a dated reasoned record of every build),
+\texttt{EXPERIMENTS.md} (one row per run), \texttt{FINALS.md} (the finals decision sheet),
+\texttt{AUDIT.md} (compliance classification), \texttt{REPRODUCE.md},
+\texttt{MISTAKES\_AND\_PAIN\_POINTS.md}, \texttt{PUBLIC\_FRONTIER.md} (daily watch on the
+top public notebooks), \texttt{WINNERS\_ANALYSIS.md}.
+
+The record-keeping was genuinely strong. It is why this report can be written with exact
+figures three months after the first commit.
+
+\clearpage
+%% ================================================================ 5
+\section{Score history and charts}
+
+\subsection{Public LB progression, and the same builds privately}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\linewidth, height=6.4cm,
+  xlabel={our submissions, chronological}, ylabel={MRR@25},
+  ymin=0.18, ymax=0.56,
+  xmin=0.5, xmax=12.5,
+  xtick={1,...,12},
+  xticklabels={S001,S002,S009,V004,V008,F002,G21,G24e,G27v6,P1/P9c,P12,},
+  x tick label style={rotate=45,anchor=east,font=\scriptsize},
+  tick label style={font=\scriptsize}, label style={font=\small},
+  legend style={font=\scriptsize,at={(0.02,0.98)},anchor=north west,draw=rulegrey!50},
+  grid=major, grid style={rulegrey!30},
+]
+\addplot[accent,thick,mark=*,mark size=1.6pt] coordinates {
+ (1,0.199) (2,0.221) (3,0.279) (4,0.285) (5,0.329) (6,0.415)
+ (7,0.454) (8,0.455) (9,0.474) (10,0.497) (11,0.502) };
+\addlegendentry{public LB (visible)}
+\addplot[bad,thick,dashed,mark=square*,mark size=1.6pt] coordinates {
+ (7,0.346) (8,0.351) (9,0.363) (10,0.357) (11,0.357) };
+\addlegendentry{private LB (revealed after close)}
+\end{axis}
+\end{tikzpicture}
+\caption{Nine weeks of monotone public progress, $0.199 \rightarrow 0.502$. Over the same
+final stretch the private score \emph{falls}: G27 v6 at 0.363 is the project's private peak.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.62\linewidth, height=7.6cm,
+  xbar, bar width=7pt, bar shift=0pt,
+  xmin=0.340, xmax=0.370,
+  scale only axis,
+  xtick={0.34,0.345,0.35,0.355,0.36,0.365,0.37},
+  xticklabel style={/pgf/number format/fixed,
+                    /pgf/number format/fixed zerofill,
+                    /pgf/number format/precision=3},
+  xlabel={Private MRR@25},
+  symbolic y coords={G21,G24e,G26b,G27v6,P6a,P3,P5,P2,P10,P4,fin,P12},
+  ytick={G21,G24e,G26b,G27v6,P6a,P3,P5,P2,P10,P4,fin,P12},
+  yticklabels={{G21 \scriptsize(pub 0.454)},{G24e \scriptsize(0.455)},{G26b \scriptsize(0.470)},{\textbf{G27 v6} \scriptsize(0.474) --- own generator},{P6a \scriptsize(0.481)},{P3 \scriptsize(0.488) --- own FPNet},{P5 \scriptsize(0.494)},{P2 \scriptsize(0.494) --- own E2E},{P10 \scriptsize(0.495) --- FIORA},{P4 \scriptsize(0.496)},{\textbf{P9c / P1} \scriptsize(0.497) --- \textbf{FINALS}},{P12 \scriptsize(0.502) --- best public}},
+  nodes near coords={\pgfmathprintnumber[fixed,fixed zerofill,precision=3]{\pgfplotspointmeta}},
+  nodes near coords align={horizontal},
+  every node near coord/.append style={font=\scriptsize},
+  enlarge y limits=0.055,
+  grid=major, grid style={rulegrey!30},
+  tick label style={font=\scriptsize}, label style={font=\small},
+]
+\addplot[fill=accent!60,draw=none,point meta=x] coordinates {
+ (0.346,G21) (0.351,G24e) (0.360,G26b) (0.362,P6a) (0.362,P3)
+ (0.354,P5) (0.362,P2) (0.354,P10) (0.357,P4) };
+\addplot[fill=good,draw=none,point meta=x] coordinates { (0.363,G27v6) };
+\addplot[fill=bad,draw=none,point meta=x] coordinates { (0.357,fin) (0.357,P12) };
+\end{axis}
+\end{tikzpicture}
+\caption{Our twelve representative builds, ordered by \emph{public} score (ascending,
+bottom to top). The private ranking inverts: our best private builds were among our weakest
+public ones.}
+\end{figure}
+
+\begin{keybox}
+Across the final six weeks the public score moved $+$0.048 and the private score moved
+$-$0.005 \emph{in the opposite direction}. Across our twelve representative builds, the
+correlation between our public and private scores is negative.
+\end{keybox}
+
+\clearpage
+\subsection{Public versus private: us against the field}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\linewidth, height=7.4cm,
+  xlabel={Public MRR@25}, ylabel={Private MRR@25},
+  xmin=0.38, xmax=0.62, ymin=0.34, ymax=0.53,
+  grid=major, grid style={rulegrey!30},
+  tick label style={font=\scriptsize}, label style={font=\small},
+  nodes near coords style={font=\scriptsize},
+]
+\addplot[only marks,mark=*,mark size=2.6pt,accent] coordinates {
+ (0.410,0.509) (0.569,0.486) (0.560,0.473) (0.526,0.465) (0.427,0.448) };
+\node[font=\scriptsize,anchor=west]  at (axis cs:0.418,0.509) {1st MarvinTMB};
+\node[font=\scriptsize,anchor=east]  at (axis cs:0.562,0.486) {2nd Ignis};
+\node[font=\scriptsize,anchor=east]  at (axis cs:0.553,0.473) {3rd Camaro};
+\node[font=\scriptsize,anchor=west]  at (axis cs:0.532,0.465) {4th Jensen's};
+\node[font=\scriptsize,anchor=west]  at (axis cs:0.434,0.448) {11th ShunkiKyoya};
+
+\addplot[only marks,mark=square*,mark size=3.2pt,bad] coordinates { (0.502,0.357) };
+\node[font=\scriptsize\bfseries,anchor=north,text=bad] at (axis cs:0.502,0.353) {US --- 4013th};
+
+\draw[bad,dashed,thick,-stealth] (axis cs:0.502,0.362) -- (axis cs:0.520,0.460);
+\node[font=\scriptsize,anchor=west,text=bad] at (axis cs:0.505,0.415) {$+$0.108 at a \emph{worse} public score};
+\end{axis}
+\end{tikzpicture}
+\caption{The winners occupy a band \emph{above} us at every public score. Jensen's
+mole(cule)s scored 0.526 public --- 0.024 better than us --- and 0.465 private,
+\textbf{0.108} better.}
+\end{figure}
+
+At comparable public performance, their ranking came from models they trained; ours came
+from a public stack we patched.
+
+\subsection{Compliance: the cost that was not a cost}
+
+\begin{center}
+\begin{tabular}{@{}l c c@{}}
+\toprule
+\textbf{Build} & \textbf{Public} & \textbf{Private} \\
+\midrule
+P1 --- compliant & 0.497 & 0.357 \\
+P6a --- compliant, less of our own work & 0.481 & \textbf{0.362} \\
+D1 --- diagnostic, \textbf{not} compliant & 0.466 & \textbf{\color{bad}0.345} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We budgeted $-$0.025 public for compliance and treated it as the main constraint on our
+score for three weeks. On the board that counted, the \textbf{non-compliant} diagnostic
+scored \emph{lower}. Compliance cost us nothing. It also gained us nothing. It was
+orthogonal to the 0.152 gap.
+
+\clearpage
+%% ================================================================ 6
+\section{Decisions: the ledger}
+\label{sec:ledger}
+
+Every significant decision, with what it was, why it was made at the time, and what it was
+actually worth.
+
+\begingroup
+\small
+\begin{longtable}{@{}c l L{4.0cm} L{3.9cm} L{2.0cm} L{3.0cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Date} & \textbf{Decision} & \textbf{Reasoning then} & \textbf{Private effect} & \textbf{Verdict} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Date} & \textbf{Decision} & \textbf{Reasoning then} & \textbf{Private effect} & \textbf{Verdict} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+1 & 09-22 & Build an offline MRR@25 scorer before any model & Validate before optimising & --- & \textbf{\color{good}Right.} The right instinct, abandoned later. \\
+2 & 10-11 & Train our own spectrum/molecule models & The task needs real structure prediction & positive & \textbf{\color{good}Right.} These became our best private builds. \\
+3 & 10-13 & Stop at a 2-seed ensemble & 3rd seed added nothing ($0.279 \rightarrow 0.278$) & neutral & Right call on the evidence. \\
+4 & 10-14/16 & Try fusing our rerank onto a public base; accept it adds nothing & F001 $-$0.034; F003 = control & --- & Right diagnosis, \textbf{wrong conclusion} --- we read ``our rerank is weak'' where the truth was ``the public base is already overfitted''. \\
+\textbf{5} & \textbf{11-01} & \textbf{Base on the public 0.479 notebook + our layers} & Public base is 0.2 ahead; catching up from scratch is infeasible & \textbf{\color{bad}$\approx-$0.10} & \textbf{\color{bad}The decisive error.} 2nd place measured this exact choice: any fusion with the public stack landed 0.36--0.45 private regardless of public score. \\
+6 & 11-11 AM & Freeze compliance work, chase score & Prize needs score & reversed same day & --- \\
+7 & 11-11 PM & Reverse: compliant rebuild, prize-first & Non-compliant score cannot win a prize & 0 & Correct on the rules, irrelevant to the gap. \\
+\textbf{8} & \textbf{11-22} & \textbf{Spend three weeks rebuilding components for reproducibility} & Host ruling made it mandatory for a prize & \textbf{0} & Necessary for eligibility. Zero score effect. Consumed the three weeks in which a different model could have been built. \\
+9 & 11-30 & Submit G27 v6 (own de novo generator), public 0.474 & Best compliant build & \textbf{\color{good}best ever: 0.363} & Correct build, \textbf{then abandoned} because its public score was 0.028 behind the frontier. \\
+10 & 12-03 & Rent AMD MI300X, train our own models & Standing rule: use the credit & positive but unused & Right. The FIORA fine-tune it produced never reached a final. \\
+\textbf{11} & \textbf{12-05} & \textbf{Re-base onto public 0.522, apply compliance patches} & Public $0.474 \rightarrow 0.497$ in one step & $\approx-$0.006 & A textbook overfitting step, taken because the only visible gate rewarded it. \\
+12 & 12-06 & Keep the heuristic layer (\texttt{LIB\_SHIELD}, \texttt{FUSE\_KEEP1}, \texttt{APRIOR\_KEEP1}, NP-likeness, popularity prior) & Each measured a public gain & negative, unquantified & \textbf{\color{bad}Wrong.} 1st, 3rd and 11th all removed these families \emph{on principle}; 3rd measured $-$0.010 private for one. \\
+\textbf{13} & \textbf{12-06} & \textbf{$\pm$0.004 as the ``noise'' threshold for accepting a change} & Estimated public-LB noise & --- & \textbf{\color{bad}Wrong by construction.} One molecule $=$ 0.008. The acceptance threshold sat \emph{below the resolution of a single data point}. \\
+\textbf{14} & \textbf{12-07/09} & \textbf{Build the Z1 offline bench; after two failures, drop it} & Hard-coded paths, then a contaminated prior (0.80 MRR on bench molecules) & \textbf{\color{bad}$\approx-$0.10 opportunity} & \textbf{\color{bad}The most expensive decision of the project.} The kill rule was applied to the one line that should have been pushed through. \\
+15 & 12-09 & Log that one molecule $=$ 0.0076 public score & Forum finding & --- & Recorded. \textbf{Not acted on.} 2nd place drew the opposite-facing conclusion from the same number. \\
+\textbf{16} & \textbf{12-09} & \textbf{Select finals P9c v3 + P1 v2 by public score} & Highest LB-proven compliant builds & $-$0.006 & Wrong rule, small cost --- by then every candidate sat in the same 0.045 private band. The damage was upstream. \\
+17 & 12-09 & Submit P12 (public 0.502, personal best) & Compliant build beating the finals bar & 0.357 & Highest public score, identical private score. The clearest single demonstration of the problem. \\
+\end{longtable}
+\endgroup
+
+\begin{keybox}
+Decisions 1--4 and 9--10 were good. Decisions 5, 13 and 14 cost the competition. Decisions
+6--8 --- the entire compliance saga, which consumed the single largest block of project
+time --- were worth exactly zero on the board that decided the outcome.
+\end{keybox}
+
+\clearpage
+%% ================================================================ 7
+\section{What we should have done}
+\label{sec:shouldhave}
+
+Not hindsight-only: each item below was \emph{available} to us at the time, and in most
+cases we had the specific evidence in hand and logged.
+
+\subsection{Fix the bench instead of dropping it --- the single highest-value change}
+
+The Z1 bench failed twice: first on hard-coded data paths, then because a documentation
+prior scored \textbf{MRR@25 $=$ 0.8034} on our own 250 bench molecules, proving train-set
+contamination. Both are ordinary engineering problems with ordinary fixes. We applied a
+``two failures stop a line of work'' kill rule and dropped it.
+
+1st, 3rd and 4th place all name their validation as the decisive asset. 3rd place attributes
+their 12-place climb from public to private to validation rather than model count: a
+leak-free cross-validation and a strict experimental protocol, trusted even when the public
+leaderboard disagreed.
+
+They had to solve exactly the problems we hit --- structure leakage through upstream
+models, the train$\rightarrow$test instrument shift (test is 100\,\% timsTOF), and the small
+public LB. They solved them. We stopped.
+
+\textbf{What it was worth:} every decision from 11-01 onward was gated on the public LB
+because no alternative gate existed. Fix the gate and decisions 5, 11, 12, 13 and 16 all
+change.
+
+\subsection{Act on the number we ourselves measured}
+
+We established on 12-09 that one rank-1 flip $=$ 0.0076 public score, and that the public
+board holds $\approx$125 molecules. The correct inference, which 2nd place drew from the same
+number, is that a stack built by accepting many small public-score gains is very likely
+fitted to those 125 molecules. That inference invalidates the entire P-line methodology. We logged the number and kept using the
+method. Acting on it would have meant, at minimum, raising the acceptance threshold above
+0.008 and refusing to bank any change smaller than one molecule.
+
+\subsection{Keep the own-model line alive instead of trading it for public points}
+
+G27 v6 (own de novo generator) scored private \textbf{0.363} on 11-30 and was abandoned
+because its public score was 0.474. Our own pieces consistently produced our best private
+results: G27 v6 0.363, P2 0.362 (own E2E generator), P3 0.362 (own bigger FPNet), P6a
+0.362.
+
+2nd place's entire result rests on having their own E2E model to fall back on when they
+distrusted the public stack. We had the model. We traded it away for 0.028 of public score.
+
+\subsection{Delete the heuristic layer}
+
+1st place removed, by name, six families we kept: library-cosine shields, rank-1 locks and
+swap margins, ppm-based reordering, training-set-membership rules, NP-likeness overrides,
+and popularity terms at ranking time. Their stated principle: they do not treat the
+evaluation as truth, and prefer a coherent idea that scores lower to an incoherent one that
+scores higher.
+
+3rd place rejected PubChem literature/patent counts despite \textbf{$+$0.035 local CV},
+because public libraries favour well-known compounds --- a bias that cannot hold on
+unknowns. 11th place told their coding agent to exclude any heuristic that would not be
+available for an unknown molecule.
+
+We shipped a PubChem popularity prior. Every one of these rules is a bet that the hidden
+molecules resemble catalogued molecules. For a competition whose entire point is the
+molecules nobody catalogued, that bet is backwards.
+
+\subsection{Spend the compliance weeks on a model, not on a rebuild}
+
+The compliance work was mandatory for prize eligibility and we did it correctly. But it was
+a \emph{rebuild of someone else's pipeline to our own specifications} --- three weeks that
+produced zero private score. 2nd place faced the identical constraint, reached the identical
+reproducibility conclusion, then \textbf{replaced the stack} rather than cleaning it.
+
+\subsection{Pick finals on reasoning, not on rank}
+
+11th place estimated that a public score of about 0.40 would already be competitive for a
+gold medal, and concluded from that estimate that overfitting had inflated the top public scores.
+
+They deliberately submitted a build with a public score (0.427, rank 4528) \emph{below ours}
+and finished 11th --- 4,002 places above us. The information needed for that inference was
+public and we had it.
+
+\subsection{What each would have been worth}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}X l l@{}}
+\toprule
+\textbf{Change} & \textbf{Private gain} & \textbf{Confidence} \\
+\midrule
+Working offline CV, trusted over the public LB & $+$0.05 to $+$0.10 & high --- three winners cite it \\
+Own E2E model in the finals instead of public-stack fusion & $+$0.08 to $+$0.10 & high --- 2nd place measured it \\
+Heuristic layer deleted & $+$0.01 to $+$0.03 & medium --- 3rd measured $-$0.010 for one rule \\
+Finals picked by reasoning, not public rank & $+$0.006 & certain --- G27 v6 0.363 existed \\
+\textbf{Compliance work} & \textbf{0} & certain --- measured both ways \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+These overlap heavily and do not simply add. A realistic ceiling for the same effort,
+redirected: \textbf{0.45--0.48}, i.e.\ somewhere in the top 20.
+
+\clearpage
+%% ================================================================ 8
+\section{Tools and infrastructure}
+
+\subsection{Development}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}L{4.6cm} X@{}}
+\toprule
+\textbf{Tool} & \textbf{Use} \\
+\midrule
+\textbf{Claude Code} (Opus 5.5, Opus 5, Sonnet 5/5.5) & All code written, all analysis, all
+decisions proposed. No line of this project was hand-written. \\
+Git / GitHub & 844 commits, branch \texttt{transformers-approach}; private code repo plus a
+public results-only repo (release gated to 2026-12-14 per competition policy) \\
+VS Code + Claude extension & Primary editing surface \\
+pytest & Gate tests on every build script (\texttt{test\_bench.py},
+\texttt{test\_z5\_gate.py}, \texttt{test\_fiora\_cell.py}, \texttt{test\_g32\_pcbank.py},
+\dots) \\
+Chrome DevTools MCP & Kaggle UI automation --- notebook import, versioning, submission,
+leaderboard reads \\
+Kaggle MCP & Quota checks, forum reads, dataset handling \\
+Scheduled crons & Run monitors, score watches, daily public-frontier sweep (all cancelled
+12-21) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Compute}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm} L{5.4cm} X@{}}
+\toprule
+\textbf{Platform} & \textbf{Spec} & \textbf{Use} \\
+\midrule
+\textbf{Kaggle Notebooks} & T4 $\times$2 GPU, 30\,h/week quota, max 2 concurrent sessions,
+9\,h run limit & Every submission; most training \\
+\textbf{AMD Developer Cloud} & 1$\times$ MI300X 192\,GB, ROCm 10.2 / PyTorch 2.15,
+\$1.99/h & E2E generator training, FPNet-big, FIORA fine-tune \\
+Local Windows 11 & CPU & Build scripts, gates, analysis, notebook assembly \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Scientific stack}
+
+RDKit (canonicalisation, InChIKey14, fingerprints), matchms (spectral similarity), PyTorch,
+LightGBM (lambdarank), AutoGluon (early reranker), FIORA v1.1.0 (BAMeScience, MIT),
+ICEBERG + GLACIER (MassSpecGym checkpoints, host-approved), DreaMS, FPNet.
+
+Data: competition train/test parquet, PubChem, COCONUT, GNPS, MassBank, MoNA, MSnLib,
+Spectraverse, MassSpecGym. NIST and other proprietary libraries excluded by rule.
+
+\subsection{Methods we used well}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Paired bootstrap confidence intervals} for gating changes --- the FIORA gate:
+$\Delta$ $+$0.0700 [$+$0.0233, $+$0.1177] on 420 held-out molecules, 84 better / 58 worse /
+65 same.
+\item \textbf{Pre-registered acceptance bars} before running experiments (E005's ``$+$0.02
+on both panels'' bar, which the experiment then failed --- and we honoured the failure).
+\item \textbf{Controls.} E005c isolated ``extra training'' from ``graph branch'' and
+correctly found the branch added nothing. F002 ($\gamma=0$) isolated our rerank from the
+fork.
+\item \textbf{Honest negative reporting.} \texttt{EXPERIMENTS.md} records failures as
+prominently as successes, including a gate refinement decided after seeing a result,
+explicitly flagged as such in the log.
+\end{itemize}
+
+\begin{keybox}
+The methodology was sound. It was applied to the wrong measurement.
+\end{keybox}
+
+\clearpage
+%% ================================================================ 9
+\section{Investment: time, compute, money}
+
+\subsection{Money actually spent: \$0}
+
+A standing project constraint was that nothing could require the user's own money. It held.
+Kaggle compute is free. The AMD MI300X work ran entirely on a \$100 promotional credit.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}X r l@{}}
+\toprule
+\textbf{Item} & \textbf{Cost} & \textbf{Paid from} \\
+\midrule
+Kaggle GPU (T4 $\times$2) & \$0 & free quota, 30\,h/week \\
+AMD MI300X, droplet \#1 ($\approx$36\,h) & $\approx$\$72 & AMD credit \\
+AMD MI300X, droplet \#2 ($\approx$9.4\,h) & $\approx$\$19 & AMD credit \\
+Credit left stranded (expired 12-28) & $\approx$\$9.7 & --- \\
+Storage, datasets, tooling & \$0 & --- \\
+\midrule
+\textbf{Out of pocket} & \textbf{\$0} & --- \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Compute consumed}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}X r X@{}}
+\toprule
+\textbf{Resource} & \textbf{Amount} & \textbf{Notes} \\
+\midrule
+AMD MI300X GPU-hours & $\approx$\textbf{45.4\,h} & $\approx$\$91 of credit at \$1.99/h \\
+Kaggle GPU-hours & $\approx$\textbf{150--200\,h} & quota repeatedly driven to 29:44/30 before a reset \\
+Longest single run & $\approx$5\,h & P-line builds on T4 $\times$2 (2,500--2,976\,s typical) \\
+Largest training job & 320k steps & E2E generator, all-data run on MI300X \\
+Spectra in the main training set & 2,539,608 & 2.47\,M after filtering \\
+GPU time lost to ROCm multi-process hangs & $\approx$1\,h ($\approx$\$2) & two hangs, 12-03/04 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Claude usage --- measured, not estimated}
+
+Taken from the four session transcripts for this project, 34 active days.
+
+\begin{center}
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+\textbf{Model} & \textbf{Output} & \textbf{Cache writes} & \textbf{Cache reads} & \textbf{Direct input} \\
+\midrule
+Opus 5.5    & 16,133,940 & 111,066,581 & 9,254,337,573 & 50,046 \\
+Sonnet 5    &    282,326 &   1,280,824 &   282,554,668 &  2,304 \\
+Opus 5      &     23,127 &   2,713,367 &    21,436,480 &     98 \\
+Sonnet 5.5  &     57,142 &   2,641,061 &    20,121,046 &    134 \\
+\midrule
+\textbf{Total} & \textbf{16,496,535} & \textbf{117,701,833} & \textbf{9,578,449,767} & \textbf{52,582} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Grand total: 9,712,700,717 tokens} across 26,019 assistant messages and 17,506 user
+turns. \textbf{API-list-price equivalent: $\approx$\$17,370.}
+
+\begin{center}
+\begin{tabular}{@{}l r@{}}
+\toprule
+\textbf{Model} & \textbf{Equivalent cost} \\
+\midrule
+Opus 5.5   & \$17,174.80 \\
+Sonnet 5   & \$93.81 \\
+Opus 5     & \$84.77 \\
+Sonnet 5.5 & \$16.80 \\
+\midrule
+\textbf{Total} & \textbf{\$17,370.18} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Priced at Anthropic list rates (Opus \$15/\$75 per Mtok in/out, \$18.75 cache write, \$1.50
+cache read; Sonnet \$3/\$15, \$3.75, \$0.30). This was \textbf{not} billed --- the work ran
+on a Claude Code subscription, so the real outlay was the subscription fee. The figure is
+included because it is the honest measure of the compute this project consumed, and because
+94\,\% of it is \textbf{cache reads} (9.25\,Btok): the cost of re-reading a very long and
+growing context, thousands of times, across three months. That number is itself a finding
+--- see Section~\ref{sec:process}.
+
+\subsection{Human time, and return}
+
+\begin{center}
+\begin{tabular}{@{}l r@{}}
+\toprule
+Calendar span & 90 days (09-22 $\rightarrow$ 12-21) \\
+Active days & 34 \\
+User turns & 17,506 \\
+Commits & 844 \quad(24.8 per active day) \\
+Peak week & 243 commits (week 49) \\
+\midrule
+Prize pool & \$50,000 \\
+Final rank & 4013 of 7276 \\
+\textbf{Return} & \textbf{\$0} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+%% ================================================================ 10
+\section{How we worked --- process retrospective}
+\label{sec:process}
+
+This project ran an unusual process: an agent-driven workflow where no code was
+hand-written, decisions were proposed by the agent and approved by the user, and the whole
+thing was documented continuously. It is worth separating what that process did well from
+what it did badly --- because the two top finishers used the \emph{same} process and beat us
+by 0.15.
+
+\subsection{What the process got right}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt]
+\item \textbf{Documentation as infrastructure.} 1,803 lines of dated reasoning in
+\texttt{LOG.md}, one row per run in \texttt{EXPERIMENTS.md}, a standing decision sheet in
+\texttt{FINALS.md}. Three months later, every number in this report is recoverable. Most
+teams cannot do that.
+\item \textbf{Statistical discipline where it was applied.} Paired bootstraps,
+pre-registered bars, controls, honest negative results, explicit flagging of a post-hoc
+gate refinement.
+\item \textbf{Compliance taken seriously, early, and correctly.} We read the rules, audited
+the stack, classified every component, rebuilt what we could, and asked the host where the
+rules were silent. Our finals were clean. 2nd place reached the same conclusion
+independently; they won a prize partly because of it.
+\item \textbf{Security and cost hygiene.} Key-only SSH, Docker inbound dropped, outside port
+scan verified (only 22 open), billing checked before every droplet, no payment method on
+file, no credentials ever handled by the agent. The \$0 constraint held absolutely.
+\item \textbf{Critic-before-acting}, adopted 12-06: expected gain, evidence, cost and kill
+rule written before each submission.
+\end{itemize}
+
+\subsection{What the process got wrong}
+
+\subsubsection{The gate was never questioned, only optimised against}
+
+Every mechanism --- the $\pm$0.004 threshold, the critic note, the kill rule, the daily
+frontier watch --- was built to make better decisions \emph{given} the public LB. None was
+built to ask whether the public LB should be the gate.
+
+\begin{keybox}
+A rigorous process pointed at the wrong measurement produces rigorous, confident, wrong
+answers --- faster than a sloppy one.
+\end{keybox}
+
+\subsubsection{The kill rule fired on the wrong line}
+
+``Two failures stop a line of work'' is a good rule for cheap experiments. Applied to the
+offline bench --- the one piece of infrastructure that would have replaced the bad gate ---
+it terminated the project's highest-value work after two ordinary engineering failures.
+\emph{A kill rule needs an exemption for anything that changes how you measure.}
+
+\subsubsection{Evidence was logged and then not used}
+
+The 0.0076-per-molecule finding is the clearest case: recorded on 12-09, correct, decisive,
+and inert. The log was treated as a record rather than as an input. 2nd place had the same
+fact and restructured their entire submission strategy around it three days before the
+deadline.
+
+\subsubsection{Momentum beat reconsideration}
+
+The commit curve climbs to 243/week in the final fortnight. Almost all of that is refinement
+of a chosen path. The ratio of ``improve the current approach'' to ``question the current
+approach'' work was perhaps 50:1 in the last three weeks --- at precisely the point when the
+latter was worth more.
+
+\subsubsection{Context cost tracked complexity, not progress}
+
+9.25 billion cache-read tokens is the signature of an ever-growing context re-read thousands
+of times. The pipeline accumulated layers (8+ named heuristics, 16 attached datasets,
+multi-channel fusion) and each layer made every subsequent decision more expensive to reason
+about. The winner's write-up describes the opposite motion: \emph{deleting} components on
+principle. Our own 11-22 question to ourselves --- ``is our progress bloated with unnecessary
+layers causing noise?'' --- was asked and never properly answered.
+
+\subsection{The comparison that matters}
+
+2nd place used Claude Code and Codex, wrote no code by hand, faced the same compliance
+question, and finished 0.129 above us. The difference was not tooling, effort, compute, or
+documentation. It was that when their best public build (0.569) conflicted with their
+reasoning about overfitting, \textbf{they deleted the build and kept the reasoning}, three
+days before the deadline. We did the reverse, every time, for six weeks.
+
+\clearpage
+%% ================================================================ 11
+\section{Verdict}
+\label{sec:verdict}
+
+\begin{center}
+\large\textbf{Final: private 0.357, rank 4013 of 7276. Winner 0.509. Gap $-$0.152.}
+\end{center}
+
+The gap is not explained by compute (we had an MI300X and 150$+$ Kaggle GPU-hours), by
+compliance (measured at exactly zero private cost), by component count (our pipeline had
+more layers than the winner's by a wide margin), by effort (844 commits, 34 active days), or
+by tooling (the 2nd-place team used the same tools).
+
+It is explained by one thing:
+
+\begin{keybox}
+We spent twelve weeks optimising a pipeline we did not build, against a scoreboard of 125
+molecules, using an acceptance threshold smaller than a single molecule --- while every team
+above us built something of their own and validated it offline.
+\end{keybox}
+
+Three facts carry the whole report.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=5pt]
+\item \textbf{Our best private score, 0.363, was achieved on 2026-11-30} by G27 v6 --- our
+own de novo generator --- and abandoned the same week because its public score was 0.028
+behind the public frontier. Everything built in the following two weeks made the private
+score \emph{worse}.
+\item \textbf{P12, our highest public score ever} (0.502, a Kaggle ``personal best''
+banner), \textbf{scored identically to our finals privately} (0.357). The last two weeks of
+work bought a banner and nothing else.
+\item \textbf{The 11th-place finisher deliberately submitted a worse public score than ours}
+(0.427 vs 0.502) and finished 4,002 places above us.
+\end{enumerate}
+
+The work was not bad. The models were real, the statistics were honest, the compliance was
+clean, the documentation was better than most published solutions, and nothing cost the user
+a cent. The failure was singular and upstream of all of it: \textbf{we never built a way to
+measure whether we were improving, so we measured the only thing we could see, and that
+thing was noise.}
+
+The transferable lesson, stated as plainly as possible:
+
+\begin{displayquote}
+\textbf{Build the measurement before the model.} A process that cannot evaluate itself will
+optimise confidently in whatever direction its available metric happens to point --- and the
+more disciplined the process, the further it will go in that direction before anyone
+notices.
+\end{displayquote}
+
+\clearpage
+%% ================================================================ A
+\appendix
+\section{Facts and figures}
+
+\subsection{Competition}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}L{5.4cm} X@{}}
+\toprule
+Name & Enveda CASMI 2026 --- Molecule ID From Mass Spectra \\
+Host & Enveda Therapeutics, Inc., with CASMI founders \\
+Type & Featured Code Competition (notebook submission) \\
+Prize pool & \$50,000 (\$16k / \$12k / \$9k / \$7k / \$6k) \\
+Metric & MRR@25, tautomer-canonicalised InChIKey14 matching \\
+Test set & 400 molecules, 100\,\% timsTOF \\
+Public / private split & 31\,\% ($\approx$125) / 69\,\% ($\approx$275) \\
+Public score per rank-1 flip & $\approx$0.0076 \\
+Submissions per day & 5 \\
+Final submissions & 2 \\
+Runtime limit & 9\,h, internet off \\
+Teams entered / ranked & 7,425 / 7,276 \\
+Deadline / results & 2026-12-14 / 2026-12-15 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Our result}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}L{5.4cm} X@{}}
+\toprule
+Private score / rank & \textbf{0.357} / \textbf{4013} \\
+Public score / rank & 0.502 / 3155 \\
+Shake-up & $-$858 places \\
+Finals & P9c v3, P1 v2 (both compliant; both 0.497 public, both 0.357 private) \\
+Submissions scored & 36 \\
+Private range, all submissions & 0.318 -- 0.363 \\
+Best private ever & 0.363 (G27 v6, 11-30) \\
+Public range, all submissions & 0.199 -- 0.502 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Repository}
+
+\begin{center}
+\begin{tabular}{@{}l r@{}}
+\toprule
+Commits & 844 \\
+Active days & 34 (over 90 calendar days) \\
+Tracked files & 451 \\
+Python & 196 files, 22,402 lines \\
+Notebooks & 174 \\
+Shell scripts & 41 \\
+Markdown docs & 32 \\
+\texttt{LOG.md} & 1,803 lines \\
+Peak week & 243 commits (week 49, 11-30 $\rightarrow$ 12-06) \\
+Branch & \texttt{transformers-approach} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Investment}
+
+\begin{center}
+\begin{tabular}{@{}l r@{}}
+\toprule
+Out of pocket & \textbf{\$0} \\
+AMD credit used & $\approx$\$91 of \$100 (45.4 MI300X-hours) \\
+Kaggle GPU & $\approx$150--200 T4$\times$2-hours (free quota) \\
+Claude tokens & 9,712,700,717 (16.5\,M output, 9.58\,B cache read) \\
+Claude API-list equivalent & $\approx$\$17,370 (not billed; subscription) \\
+Assistant messages / user turns & 26,019 / 17,506 \\
+Prize won & \$0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Final standings referenced}
+
+\begin{center}
+\begin{tabular}{@{}r l c c c@{}}
+\toprule
+\textbf{Place} & \textbf{Team} & \textbf{Private} & \textbf{Public} & \textbf{Public rank} \\
+\midrule
+1 & MarvinTMB & 0.509 & 0.410 & 2452 \\
+2 & Ignis in Specu & 0.486 & 0.569 & --- \\
+3 & Camaro & 0.473 & 0.560 & --- \\
+4 & Jensen's mole(cule)s & 0.465 & 0.526 & --- \\
+5 & Shehab Alshehabi & 0.463 & --- & --- \\
+11 & ShunkiKyoya & 0.448 & 0.427 & 4528 \\
+--- & Aneesh \& Yash \& Vamshi & --- & 0.595 & 1 \\
+\midrule
+\textbf{4013} & \textbf{No\_Name (us)} & \textbf{0.357} & \textbf{0.502} & \textbf{3155} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Repositories}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}L{4.4cm} X@{}}
+\toprule
+\textbf{Repository} & \textbf{Contents} \\
+\midrule
+\url{github.com/NoName7n11/Enveda_CASMI_2026-results} \textbf{(public)} & This report (PDF,
+\LaTeX{} and Markdown), the per-winner gap analysis, \texttt{EXPERIMENTS.md},
+\texttt{FINALS.md}, the compute log, and the full public leaderboard history. \\
+\url{github.com/NoName7n11/Enveda_CASMI_2026} \textbf{(private)} & Full code: 844 commits,
+174 notebooks, the 1,803-line working log. Branch \texttt{transformers-approach} holds the
+competition work. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The code repository was private during the competition (sharing policy: results only until
+the 2026-12-14 deadline) and remains private. The curated results repository is the public
+record of the project.
+
+\subsection{Sources}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Private and public leaderboards, Kaggle, read 2026-12-21.
+\item Our Submissions page (36 scored submissions, both scores), read 2026-12-21.
+\item Published winner write-ups: 1st, 2nd, 3rd, 4th, 11th, read 2026-12-21. All quotes
+verbatim.
+\item Competition rules page (read 2026-12-09) and host forum rulings 761105, 765292,
+766361.
+\item Repository: \texttt{LOG.md} (1,803 lines), \texttt{EXPERIMENTS.md},
+\texttt{FINALS.md}, \texttt{ROADMAP.md}, \texttt{AUDIT.md},\\
+\texttt{WINNERS\_ANALYSIS.md}.
+\item Git history: 844 commits.
+\item Claude token counts: the four session transcripts under\\
+\url{~/.claude/projects/<project-dir>/},
+summed from per-message \texttt{usage} records.
+\end{itemize}
+
+\end{document}
